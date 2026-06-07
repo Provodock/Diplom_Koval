@@ -1,0 +1,1110 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    --primary-color: #3498db;
+    --primary-gradient: linear-gradient(to right, #3498db, #2980b9);
+    --nav-bg: #2c3e50;
+    --bg-color: #f4f6f8;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-muted: #7f8c8d;
+    --border-color: #e0e0e0;
+    --shadow-soft: 0 10px 25px rgba(0,0,0,0.05);
+    --radius: 12px;
+
+    /* Inputs */
+    --input-bg: #fdfdfd;
+    --input-focus-bg: #ffffff;
+
+    /* Статуси */
+    --success: #27ae60;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --info: #95a5a6;
+    /* UI Backgrounds */
+    --ui-bg: #fafbfc;
+    --ui-bg-hover: #f0fff4;
+    --ui-border: #eee;
+    --code-bg: #f5f5f5;
+    --archived-bg: #f9f9f9;
+    --warn-bg: #fff8f0;
+    --error-bg: #fef0f0;
+    --success-bg: #f0fff4;
+    --table-header: #f8f9fa;
+    
+    /* Log Colors */
+    --log-warning-bg: #fff3cd;
+    --log-warning-text: #856404;
+    --log-info-bg: #d1ecf1;
+    --log-info-text: #0c5460;
+    --log-logout-bg: #e2e3e5;
+    --log-logout-text: #383d41;
+    --log-delete-bg: #f8d7da;
+    --log-delete-text: #721c24;
+    --log-create-bg: #d4edda;
+    --log-create-text: #155724;
+    --log-archive-bg: #e0e0e0;
+    --log-archive-text: #333333;
+    --log-update-bg: #cfe2ff;
+    --log-update-text: #084298;
+    --log-default-bg: #f8f9fa;
+    --log-default-text: #555555;
+    
+    --group-unselected-bg: #ffffff;
+    --group-unselected-text: #555555;
+    --group-unselected-border: #cccccc;
+}
+
+:root[data-theme='dark'] {
+    --primary-color: #3b82f6;
+    --primary-gradient: linear-gradient(to right, #2563eb, #3b82f6);
+    --nav-bg: #0f172a;
+    --bg-color: #020617;
+    --card-bg: #0f172a;
+    --text-color: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --shadow-soft: 0 10px 25px rgba(0,0,0,0.5);
+    
+    /* Inputs */
+    --input-bg: #1e293b;
+    --input-focus-bg: #334155;
+    
+    /* Статуси в темній темі (трохи м'якші) */
+    --success: #2ecc71;
+    --warning: #f1c40f;
+    --danger: #e74c3c;
+    --info: #bdc3c7;
+    /* UI Backgrounds */
+    --ui-bg: #1e293b;
+    --ui-bg-hover: rgba(39, 174, 96, 0.2);
+    --ui-border: #334155;
+    --code-bg: #1e293b;
+    --archived-bg: #111827;
+    --warn-bg: rgba(243, 156, 18, 0.2);
+    --error-bg: rgba(231, 76, 60, 0.2);
+    --success-bg: rgba(46, 204, 113, 0.2);
+    --table-header: #1e293b;
+    
+    /* Log Colors */
+    --log-warning-bg: rgba(243, 156, 18, 0.2);
+    --log-warning-text: #fcd34d;
+    --log-info-bg: rgba(52, 152, 219, 0.2);
+    --log-info-text: #93c5fd;
+    --log-logout-bg: #334155;
+    --log-logout-text: #cbd5e1;
+    --log-delete-bg: rgba(231, 76, 60, 0.2);
+    --log-delete-text: #fca5a5;
+    --log-create-bg: rgba(46, 204, 113, 0.2);
+    --log-create-text: #86efac;
+    --log-archive-bg: #334155;
+    --log-archive-text: #f8fafc;
+    --log-update-bg: rgba(52, 152, 219, 0.2);
+    --log-update-text: #bfdbfe;
+    --log-default-bg: #1e293b;
+    --log-default-text: #cbd5e1;
+    
+    --group-unselected-bg: #1e293b;
+    --group-unselected-text: #cbd5e1;
+    --group-unselected-border: #334155;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* =========================================
+   2. LAYOUT & NAVIGATION (HEADER)
+   ========================================= */
+nav {
+    background: var(--nav-bg);
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 100;
+}
+
+nav .nav-links a {
+    color: #ecf0f1;
+    margin-right: 20px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+nav .nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Helper Flex Class */
+.flex-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   3. UI SYSTEM (CARDS, BUTTONS, INPUTS)
+   ========================================= */
+/* Універсальна картка */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.card h1, .card h2, .card h3, .card h4 {
+    margin-top: 0;
+    color: var(--text-color);
+}
+
+/* Login specific container (keeps compatibility) */
+.login-container {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 40px;
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+}
+.login-container h1 { margin-top: 0; margin-bottom: 30px; color: var(--text-color); }
+
+/* Inputs */
+input, select, textarea {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95em;
+    transition: all 0.3s ease;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    box-sizing: border-box;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    background-color: var(--input-focus-bg);
+}
+
+.form-group { margin-bottom: 15px; text-align: left; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9em; }
+
+/* WYSIWYG Editor Overrides for Dark Mode */
+.rsw-editor {
+    background-color: var(--input-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+}
+.rsw-toolbar {
+    background-color: var(--card-bg) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+.rsw-btn {
+    color: var(--text-color) !important;
+}
+.rsw-btn:hover {
+    background-color: var(--bg-color) !important;
+}
+.rsw-separator {
+    background-color: var(--border-color) !important;
+}
+
+/* Buttons */
+button, .btn {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: transform 0.1s, opacity 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3); }
+.btn-small { padding: 4px 10px; font-size: 0.85em; }
+.btn-danger { background: var(--danger); }
+.btn-success { background: var(--success); }
+.btn-warning { background: var(--warning); }
+.btn-login { width: 100%; font-size: 1.1em; padding: 12px; margin-top: 10px; }
+
+/* =========================================
+   4. TABLES (FIXED)
+   ========================================= */
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border: 1px solid var(--border-color);
+}
+
+/* Опціонально: стилізація скрол-бару, щоб він був помітнішим */
+.table-wrapper::-webkit-scrollbar {
+    height: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-radius: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+table {
+    width: 100%;
+    /* БУЛО: border-collapse: collapse; -> ВОНО "З'ЇДАЄ" ТІНІ */
+    border-collapse: separate;
+    border-spacing: 0; /* Прибирає проміжки, щоб виглядало як суцільна таблиця */
+    min-width: 800px;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #f1f1f1;
+    color: var(--text-color);
+    vertical-align: middle;
+    /* Головне виправлення: забороняємо перенос слів */
+    white-space: nowrap;
+}
+
+/* Якщо назви курсів дуже довгі, їм можна дозволити перенос,
+   але обмежити максимальну ширину */
+td:first-child {
+    white-space: normal; /* Назва курсу може переноситись */
+    min-width: 200px;    /* Але не менше 200px */
+    max-width: 350px;
+}
+
+th {
+    background-color: var(--input-bg);
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border-color);
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background-color: var(--input-bg); }
+.course-row { cursor: pointer; }
+
+/* Вкладена таблиця */
+.inner-table { width: 100%; background: var(--card-bg); border: 1px solid var(--border-color); margin-top: 5px; }
+.inner-table th { background: var(--input-bg); font-size: 0.9em; padding: 10px; }
+.inner-table td { font-size: 0.9em; padding: 10px; }
+
+
+/* Кнопка "Назад" */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-decoration: none;
+}
+
+.btn-back:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background: var(--card-bg);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.15);
+    transform: translateY(-1px);
+}
+
+.btn-back span {
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+/* Стиль для посилання на ім'я студента */
+.student-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.student-link:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* =========================================
+   FIXED COLUMNS & ANIMATION FIX
+   ========================================= */
+
+/* --- 1. Налаштування таблиці --- */
+/* Гарантуємо, що відступи враховуються в ширину */
+#gradingTable th,
+#gradingTable td {
+    box-sizing: border-box;
+}
+
+/* --- 2. Фіксація першої колонки (Студент) --- */
+.sticky-col-header-1,
+.sticky-col-1 {
+    position: sticky;
+    left: 0;
+    z-index: 20;
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
+    background-color: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+}
+
+.sticky-col-header-1 {
+    background-color: var(--input-bg);
+    z-index: 30;
+}
+
+.sticky-col-header-2,
+.sticky-col-2 {
+    position: sticky;
+    left: 250px !important;
+    z-index: 20;
+    width: 100px !important;
+    min-width: 100px !important;
+    background-color: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    box-shadow: 1px 0 1px rgba(0,0,0,0.1);
+}
+
+.sticky-col-header-2 {
+    background-color: var(--input-bg);
+    z-index: 30;
+}
+
+/* --- 4. Прибираємо анімацію плюсика (ЖОРСТКО) --- */
+.btn-add-asg {
+    transition: none !important; /* Вимикаємо плавність */
+    transform: none !important;  /* Вимикаємо обертання */
+}
+
+.btn-add-asg:hover {
+    transition: none !important;
+    transform: none !important; /* Гарантуємо, що при наведенні нічого не крутиться */
+    background-color: #219150;  /* Просто змінюємо колір */
+}
+
+/* Права колонка (кнопка +) */
+.sticky-col-header-right {
+    position: sticky;
+    right: 0;
+    top: 0;
+    background-color: var(--input-bg);
+    z-index: 30;
+    border-left: 1px solid var(--border-color);
+    width: 60px;
+}
+.sticky-col-cell-right {
+    position: sticky;
+    right: 0;
+    background-color: var(--card-bg);
+    z-index: 20;
+    border-left: 1px solid var(--border-color);
+}
+
+
+/* =========================================
+   НОВІ СТИЛІ: ПОШУК ТА ФІКСОВАНА КНОПКА
+   ========================================= */
+
+/* Панель інструментів (Пошук + Зберегти) */
+.toolbar-card {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 20px;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* Фіксована колонка в таблиці (Sticky Column) */
+.sticky-col-header {
+    position: sticky;
+    right: 0;
+    top: 0;
+    background-color: var(--input-bg);
+    z-index: 10;
+    border-left: 1px solid var(--border-color);
+    box-shadow: -2px 0 5px rgba(0,0,0,0.05);
+    text-align: center;
+    width: 60px;
+    min-width: 60px;
+}
+
+.sticky-col-cell {
+    position: sticky;
+    right: 0;
+    background-color: #fff; /* Такий же як фон рядків */
+    z-index: 9;
+    border-left: 1px solid #f1f1f1;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.02);
+}
+
+/* Кнопка додавання завдання (+) */
+.btn-add-asg {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--success);
+    color: white;
+    border: none;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    margin: 0 auto;
+}
+
+.btn-add-asg:hover {
+    transform: scale(1.1) rotate(90deg);
+}
+
+/* =========================================
+   SORT BUTTONS STYLES
+   ========================================= */
+.sort-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.sort-group {
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 4px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.btn-sort {
+    background: transparent; /* Прозорий фон */
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    box-shadow: none;
+    padding: 4px 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-left: 2px;
+}
+
+.btn-sort:hover {
+    background: var(--input-bg);
+    color: var(--primary-color);
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.btn-sort:active {
+    background: var(--primary-color);
+    color: white;
+}
+
+
+
+/* =========================================
+   5. BADGES & UTILITIES
+   ========================================= */
+.badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75em; font-weight: 700; text-transform: uppercase; color: white; }
+.badge-success { background-color: var(--success); }
+.badge-danger { background-color: var(--danger); }
+.badge-warning { background-color: var(--warning); }
+.badge-info { background-color: #3498db; }
+
+.login-error { background: rgba(231,76,60,0.08); color: var(--danger); padding: 12px; border-radius: 6px; border: 1px solid rgba(231,76,60,0.3); margin-bottom: 20px; }
+
+/* ... (Ваш існуючий код VARIABLES, RESET, LAYOUT, UI SYSTEM, TABLES) ... */
+
+/* =========================================
+   6. MODALS & FORMS UPDATES
+   ========================================= */
+
+/* Цей клас додається до body через JS, коли відкрито модальне вікно */
+body.modal-open {
+    overflow: hidden !important; /* Блокує прокрутку фону */
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto; /* Дозволяє скролити саме модальне вікно, якщо воно довге */
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: var(--radius);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    position: relative;
+    animation: fadeIn 0.3s;
+    box-sizing: border-box;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+.close { color: var(--text-muted); float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+.close:hover { color: var(--danger); }
+
+/* Стилізація текстових полів (textarea) */
+textarea {
+    resize: none; /* Прибирає куточок для розтягування */
+    width: 100%;
+    overflow: hidden; /* Ховає скролбар всередині поля */
+    min-height: 80px;
+    box-sizing: border-box;
+    font-family: inherit;
+    line-height: 1.5;
+    display: block;
+}
+
+/* ... (Ваш існуючий код HERO, HEADER, DROPDOWN) ... */
+
+/* =========================================
+   7. HERO SECTION (SEARCH)
+   ========================================= */
+.hero-section {
+    text-align: center; padding: 60px 20px;
+    background: linear-gradient(135deg, var(--nav-bg), #34495e);
+    color: white; border-radius: 0 0 20px 20px; margin-top: -30px; margin-bottom: 40px;
+}
+.hero-title { font-size: 2.5em; margin-bottom: 10px; font-weight: 700; }
+.hero-subtitle { opacity: 0.8; margin-bottom: 30px; font-size: 1.1em; }
+.search-form { max-width: 600px; margin: 0 auto; display: flex; gap: 10px; }
+.search-input-hero { flex: 1; padding: 15px 25px; border-radius: 30px; border: none; font-size: 1.1em; outline: none; }
+.search-btn-hero { padding: 15px 30px; border-radius: 30px; background: #f1c40f; color: var(--nav-bg); font-weight: bold; border: none; font-size: 1.1em; cursor: pointer; }
+
+/* Grade input validation */
+.grade-input[style*="rgb(255, 204, 204)"] { border-color: var(--danger); background-color: #fff5f5; }
+
+
+/* =========================================
+   HEADER STYLES (NEW)
+   ========================================= */
+nav {
+    background: var(--nav-bg);
+    padding: 0 25px;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1000;
+}
+
+/* Ліва частина */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-brand {
+    font-weight: 700;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.5px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+/* Посилання в хедері */
+.nav-link {
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    font-size: 0.95em;
+    transition: color 0.2s;
+}
+.nav-link:hover { color: #fff; }
+
+/* Права частина */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* =========================================
+   DROPDOWN SYSTEM
+   ========================================= */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    height: 100%;
+}
+
+/* Загальний стиль кнопок меню */
+.dropbtn {
+    background: transparent !important;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.9) !important;
+    font-size: 0.95em;
+    box-shadow: none !important;
+}
+
+.dropbtn:hover {
+    background-color: rgba(255,255,255,0.1) !important;
+    color: #fff !important;
+}
+
+/* Специфічні стилі для User Button */
+.user-avatar {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.85em;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.arrow { font-size: 0.7em; opacity: 0.7; }
+
+/* Специфічні стилі для Lang Button (компактна) */
+.lang-btn {
+    font-size: 0.9em;
+    padding: 8px 10px; /* Менші відступи */
+    opacity: 0.8;
+}
+.lang-btn:hover { opacity: 1; }
+
+/* Випадаюче меню (контейнер) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%; /* Чітко під кнопкою */
+    margin-top: 5px;
+    background-color: var(--card-bg);
+    min-width: 200px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1001;
+    border: 1px solid var(--border-color);
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-content.show {
+    display: block;
+}
+
+/* Елементи меню */
+.dropdown-content a {
+    color: var(--text-color);
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95em;
+    transition: background 0.1s;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--input-bg);
+    color: var(--primary-color);
+}
+
+.dropdown-header {
+    padding: 15px 20px;
+    background: var(--input-bg);
+    cursor: default;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .brand-text { display: none; } /* На мобільних показуємо тільки шапочку 🎓 */
+    .user-name { display: none; } /* Ховаємо ім'я, залишаємо аватар */
+}
+
+
+/* ATTESTATION SETTINGS STYLES */
+.att-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .att-grid { grid-template-columns: 1fr; }
+}
+
+.att-column {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.att-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-weight: 500;
+}
+
+.att-option:hover {
+    background: var(--input-bg);
+}
+
+.att-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.or-divider {
+    text-align: center;
+    font-size: 0.85em;
+    color: #999;
+    margin: 5px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    position: relative;
+}
+
+.or-divider::before, .or-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: #eee;
+}
+.or-divider::before { left: 0; }
+.or-divider::after { right: 0; }
+
+.att-input-box {
+    margin: 5px 0 15px 30px; /* Відступ зліва під радіо */
+    padding: 10px;
+    background: var(--input-bg);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.3s;
+}
+
+.att-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.task-check {
+    display: flex;
+    gap: 8px;
+    font-size: 0.9em;
+    padding: 4px 0;
+    cursor: pointer;
+}
+.task-check input { width: 16px; height: 16px; margin: 0; }
+
+/* Course description: material links added via link builder */
+/* Course description: material links added via link builder */
+.course-custom-link {
+    color: var(--primary-color);
+    text-decoration: underline;
+    font-weight: 500;
+    transition: color 0.2s, opacity 0.2s;
+}
+.course-custom-link:hover {
+    color: #2980b9;
+    opacity: 0.85;
+}
+
+/* Base styles for all links within the course description */
+.course-description-content a {
+    color: var(--primary-color) !important;
+    text-decoration: underline !important;
+    font-weight: 500 !important;
+    transition: color 0.2s, opacity 0.2s;
+    cursor: pointer;
+}
+.course-description-content a:hover {
+    color: #2980b9 !important;
+    opacity: 0.85;
+}
+
+/* =========================================
+   NOTIFICATION BELL
+   ========================================= */
+.notif-bell {
+    position: relative;
+    margin-left: 10px;
+    background: transparent;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 50%;
+    transition: background 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.notif-bell:hover {
+    background: rgba(52, 152, 219, 0.12);
+    transform: scale(1.1);
+}
+.notif-bell__count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    background: #e74c3c;
+    color: #fff;
+    border-radius: 9px;
+    font-size: 0.65em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    box-shadow: 0 0 0 2px var(--nav-bg);
+    animation: notif-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes notif-pop {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
+}
+
+/* =========================================
+   NOTIFICATION PANEL (slide-in from right)
+   ========================================= */
+.notif-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 360px;
+    max-width: 95vw;
+    height: 100vh;
+    background: var(--card-bg);
+    border-left: 1px solid var(--border-color);
+    box-shadow: -8px 0 32px rgba(0,0,0,0.18);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+.notif-panel--open {
+    transform: translateX(0);
+}
+.notif-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--text-color);
+    flex-shrink: 0;
+    background: var(--card-bg);
+}
+.notif-panel__close {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: var(--text-muted);
+    line-height: 1;
+    padding: 0 4px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+}
+.notif-panel__close:hover {
+    color: var(--danger);
+    background: rgba(231, 76, 60, 0.08);
+}
+.notif-panel__list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+.notif-panel__empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95em;
+}
+.notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    border-bottom: 1px solid var(--border-color);
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: var(--input-bg); }
+.notif-item--unread { background: rgba(52, 152, 219, 0.06); }
+.notif-item--unread:hover { background: rgba(52, 152, 219, 0.12); }
+.notif-item__icon {
+    font-size: 1.3em;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+.notif-item__body {
+    flex: 1;
+    min-width: 0;
+}
+.notif-item__text {
+    margin: 0 0 4px;
+    font-size: 0.88em;
+    line-height: 1.4;
+    color: var(--text-color);
+    word-break: break-word;
+}
+.notif-item__time {
+    font-size: 0.76em;
+    color: var(--text-muted);
+}
+.notif-item__dot {
+    width: 8px;
+    height: 8px;
+    background: #3498db;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+}
+.notif-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    background: #e74c3c;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 0.72em;
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+.notif-panel__footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+    background: var(--card-bg);
+}
+.notif-panel__read-all {
+    width: 100%;
+    padding: 9px 14px;
+    background: var(--primary-gradient);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+.notif-panel__read-all:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
